@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Мам, я дома!</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: sans-serif;
+        /* No pull-to-refresh and no rubber-band scrolling on a phone. */
+        overscroll-behavior: none;
+      }
+      canvas {
+        display: block;
+        /* Fingers on the canvas walk and turn; the browser must not scroll, zoom or select with them. */
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* The joystick: main.ts sets its size and place and shows it while a finger holds it. */
+      .joystick {
+        position: fixed;
+        box-sizing: border-box;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.2);
+        pointer-events: none;
+      }
+      .joystick[hidden] {
+        display: none;
+      }
+      .joystick div {
+        position: absolute;
+        left: 30%;
+        top: 30%;
+        width: 40%;
+        height: 40%;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.7);
+      }
+      .gallery {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.8);
+        color: #ffffff;
+      }
+      .gallery[hidden] {
+        display: none;
+      }
+      .gallery h2 {
+        margin: 0 16px 12px;
+        font-size: 20px;
+        font-weight: normal;
+        text-align: center;
+      }
+      .gallery figure {
+        margin: 0;
+        text-align: center;
+      }
+      .gallery img {
+        max-width: 90vw;
+        max-height: 75vh;
+      }
+      .gallery button {
+        display: none;
+      }
+      /* A touch screen: main.ts puts the class `touch` on the page at the first finger. */
+      .touch body {
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .touch .gallery button {
+        display: block;
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        padding: 12px 16px;
+        border: 1px solid #ffffff;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #ffffff;
+        font-size: 16px;
+      }
+      .touch .gallery > p {
+        display: none;
+      }
+      /* The images stand side by side, one to a screen; a swipe goes to the next one. */
+      .touch .gallery > div {
+        display: flex;
+        width: 100vw;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior: contain;
+      }
+      .touch .gallery figure {
+        flex: 0 0 100vw;
+        scroll-snap-align: center;
+      }
+    </style>
+  <script type="module" crossorigin src="./index-xcvjnkds.js"></script></head>
+  <body>
+    <canvas></canvas>
+    
+  </body>
+</html>
